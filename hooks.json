@@ -1,0 +1,11 @@
+{
+  "model-prompts": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python ./scripts/inject_by_model.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

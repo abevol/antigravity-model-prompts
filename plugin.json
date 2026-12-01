@@ -1,0 +1,21 @@
+{
+  "name": "model-prompts",
+  "displayName": "Model Prompts",
+  "version": "1.0.0",
+  "description": "Dynamically inject model-specific Markdown system prompts on PreInvocation, supporting both global and project-level scopes with incremental per-file deduplication.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "abevol",
+    "url": "https://github.com/abevol"
+  },
+  "homepage": "https://github.com/abevol/antigravity-model-prompts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abevol/antigravity-model-prompts.git"
+  },
+  "suggestedPrompts": [
+    "Preview which model prompt files apply to gemini-4-neon-high in this workspace",
+    "Initialize global and project model-prompts directories with starter templates",
+    "List all configured global and project model prompt subdirectories"
+  ]
+}
