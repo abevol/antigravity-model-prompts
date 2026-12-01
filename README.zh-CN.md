@@ -40,21 +40,28 @@ antigravity-model-prompts/
 
 ## 安装方式
 
-### 通过 Antigravity CLI 安装
+### 通过 Antigravity CLI 在线安装
 
 ```bash
-agy plugin install /path/to/antigravity-model-prompts
+agy plugin install https://github.com/abevol/antigravity-model-prompts
 ```
 
-可通过以下命令校验插件结构是否符合规范：
+### 从本地目录安装
 
 ```bash
-agy plugin validate /path/to/antigravity-model-prompts --strict --json
+git clone https://github.com/abevol/antigravity-model-prompts.git
+agy plugin install ./antigravity-model-prompts
+```
+
+可通过以下命令校验本地插件结构是否符合规范：
+
+```bash
+agy plugin validate ./antigravity-model-prompts --strict --json
 ```
 
 ### 手动安装
 
-将插件目录复制到 `~/.gemini/config/plugins/model-prompts/`，随后在 Antigravity 的 Customizations 页面中即可看到并管理该插件。
+将插件目录复制到全局插件目录 `~/.gemini/config/plugins/model-prompts/`，或工作区目录 `<workspace>/.agents/plugins/model-prompts/`，随后在 Antigravity 的 Customizations 页面中即可看到并管理该插件。
 
 ## 全局与项目级配置
 
@@ -150,7 +157,6 @@ python -m unittest discover -s tests -v
 
 - **Hook 输出被宿主拒绝或无注入效果**：请确保 `build_hook_response` 仅返回 `{"injectSteps": [{"systemMessage": {"systemMessage": "..."}}]}`，不要附加 `metadata` 字段。Antigravity 的 `protojson` 会拒绝非字符串值，`hookcaller` 在处理字符串型 `metadata` 时也会触发类型转换 panic。
 - **旧会话在升级前写入过失败状态**：删除对应会话产物目录中的 `.model_prompt_hook_state.json`，或开启新会话即可恢复注入。
-- **避免与工作区旧 Hook 重复触发**：全局安装本插件后，若原工作区仍存在 `.agents/hooks.json` 的独立脚本配置，请将其设为 `"enabled": false` 或移除。
 
 ## 开源协议
 

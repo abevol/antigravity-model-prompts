@@ -40,21 +40,28 @@ antigravity-model-prompts/
 
 ## Installation
 
-### Install via Antigravity CLI
+### Install Online via Antigravity CLI
 
 ```bash
-agy plugin install /path/to/antigravity-model-prompts
+agy plugin install https://github.com/abevol/antigravity-model-prompts
 ```
 
-To verify the plugin bundle before or after installation:
+### Install from a Local Directory
 
 ```bash
-agy plugin validate /path/to/antigravity-model-prompts --strict --json
+git clone https://github.com/abevol/antigravity-model-prompts.git
+agy plugin install ./antigravity-model-prompts
+```
+
+To verify a local plugin bundle before or after installation:
+
+```bash
+agy plugin validate ./antigravity-model-prompts --strict --json
 ```
 
 ### Manual Installation
 
-Copy the plugin directory to `~/.gemini/config/plugins/model-prompts/` and reload or manage it from the Antigravity Customizations page.
+Copy the plugin directory to your global plugins root `~/.gemini/config/plugins/model-prompts/`, or to `<workspace>/.agents/plugins/model-prompts/` for workspace-only usage, then reload or manage it from the Antigravity Customizations page.
 
 ## Global and Project Configuration
 
@@ -151,7 +158,6 @@ python -m unittest discover -s tests -v
 
 - **Hook output rejected or ignored**: Ensure `build_hook_response` outputs only `{"injectSteps": [{"systemMessage": {"systemMessage": "..."}}]}` without a `metadata` field. Antigravity `protojson` rejects non-string metadata values and `hookcaller` panics on string metadata entries.
 - **Previously failed conversation does not retry**: Delete `.model_prompt_hook_state.json` inside that conversation's artifact directory or start a new conversation.
-- **Duplicate hook execution**: If you previously configured `.agents/hooks.json` in a workspace, disable or remove that standalone hook after installing this plugin globally.
 
 ## License
 
